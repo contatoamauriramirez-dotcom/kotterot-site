@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KotterOT — Servidor de Tibia 15 com magias exclusivas</title>
+<meta name="description" content="KotterOT: servidor de Tibia 15.11 Non-PvP com magias exclusivas, raridade com pedras, monstros PK, bosses diários e Koin. Crie sua conta e baixe o jogo.">
+<meta name="theme-color" content="#10150c">
+<meta property="og:title" content="KotterOT — Tibia 15 com magias exclusivas">
+<meta property="og:description" content="Crie sua conta, baixe o jogo e entre em Thais.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='22' fill='%23f5b041'/%3E%3Cg stroke='%23f5b041' stroke-width='7' stroke-linecap='round'%3E%3Cpath d='M50 8v14M50 78v14M8 50h14M78 50h14M20 20l10 10M70 70l10 10M80 20L70 30M30 70L20 80'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Metamorphous&display=swap" rel="stylesheet">
+<style>
+:root{
+ --perg:#f3e6c9;--perg2:#e9d7b1;--tinta:#2a1c0e;--tinta2:#5a4630;--linha:#c9ab79;
+ --azul:#1b3fd6;--verdeCab:#1f3b19;--verdeCab2:#2f5a24;--vermelho:#7d1414;--vermelho2:#a32424;
+ --metal1:#d9dde4;--metal2:#7c838f;--metal3:#3b3f48;--ouro:#f2c062;
+}
+*{box-sizing:border-box}
+html{background:#10150c}
+body{margin:0;position:relative;color:var(--tinta);font:13px/1.45 Verdana,Geneva,Tahoma,sans-serif;min-height:100vh;
+ background:#10150c}
+a{color:#1c3cc9;text-decoration:none;font-weight:700}
+a:hover{text-decoration:underline}
+.centro,.esq,.dir{min-width:0}
+
+/* ===== fundo: noite de lua com dragão (arte original) ===== */
+.fundo{position:absolute;top:0;left:0;right:0;height:max(100vh, 54.55vw);z-index:0;pointer-events:none;
+ background:
+  linear-gradient(180deg,rgba(16,21,12,0) 70%,#10150c 100%),
+  linear-gradient(90deg,rgba(0,0,0,.8) 0%,rgba(0,0,0,.35) 7%,rgba(0,0,0,0) 16%,rgba(0,0,0,0) 84%,rgba(0,0,0,.35) 93%,rgba(0,0,0,.8) 100%),
+  linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(8,10,6,.55) 100%),
+  url(fundo.jpg?v=2) center top/cover no-repeat;background-color:#10150c}
+
+.pagina{position:relative;z-index:1;max-width:1260px;margin:0 auto;padding:calc(max(12.8vh, 6.1vw) + 16px) 10px 30px;display:grid;grid-template-columns:190px minmax(0,1fr) 180px;gap:14px;align-items:start}
+
+/* ===== molduras metálicas ===== */
+.moldura{position:relative;padding:5px;border-radius:4px;
+ background:linear-gradient(180deg,var(--metal1),var(--metal2) 45%,var(--metal3));
+ box-shadow:0 0 0 1px #0a0a12,0 6px 18px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.7)}
+.moldura:before,.moldura:after{content:"";position:absolute;top:-5px;width:12px;height:12px;transform:rotate(45deg);
+ background:linear-gradient(135deg,#fff,#9aa1ad 50%,#3b3f48);border:1px solid #0a0a12}
+.moldura:before{left:-5px}.moldura:after{right:-5px}
+.dentro{background:#1a1712;border:1px solid #0a0a12}
+
+/* ===== coluna esquerda ===== */
+.somenteLeitor{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.logo{display:block;text-align:center;margin:4px 0 14px;text-decoration:none}
+.logo .nome{display:block;font:900 40px/1 "Cinzel Decorative",Georgia,serif;letter-spacing:.02em;
+ background:linear-gradient(180deg,#fff7c9 0%,#ffd45a 38%,#d1860f 62%,#fff0a8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+ -webkit-text-stroke:1px #3a1d02;filter:drop-shadow(0 3px 0 #2a1402) drop-shadow(0 0 14px rgba(255,190,60,.55))}
+.logo .selo{display:inline-block;margin-top:6px;padding:3px 12px;border-radius:12px;background:linear-gradient(180deg,#3b2a12,#120b03);border:1px solid #c9973a;color:#f2d79a;font:700 10px Verdana,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+
+.caixaBt{margin-bottom:14px}
+.caixaBt .dentro{padding:10px 10px 6px;text-align:center;background:linear-gradient(180deg,#26221a,#15120d)}
+.btAzul{display:block;padding:7px 6px;border-radius:4px;border:2px solid #0d1b66;
+ background:linear-gradient(180deg,#5d82ff 0%,#2147e8 48%,#1534b8 52%,#2a55ff 100%);
+ color:#fff3a6;font:700 20px Metamorphous,Georgia,serif;letter-spacing:.03em;text-shadow:0 2px 0 #0a1450,0 0 6px rgba(0,0,0,.6);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 0 1px #ffd15a,0 2px 6px rgba(0,0,0,.7);text-decoration:none!important}
+.btAzul:hover{filter:brightness(1.15)}
+.btAzul.ouro{background:linear-gradient(180deg,#ffe08a 0%,#e0a420 48%,#b97c0c 52%,#f0b52a 100%);border-color:#5a3a04;color:#3a1d02;text-shadow:0 1px 0 #fff0b0}
+.btPeq{display:block;margin-top:5px;color:#d6c9a8;font:11px Verdana,sans-serif;font-weight:400}
+.btPeq:hover{color:#fff}
+
+/* menu em blocos */
+.menu .dentro{padding:4px;background:#14110c}
+.menu details{margin:0 0 3px}
+.menu summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:5px 8px;border:1px solid #0a0a12;border-radius:3px;
+ background:linear-gradient(180deg,#5a5f69,#33363d 50%,#2a2c32);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary .ico{flex:none;width:26px;height:26px;display:grid;place-items:center;border-radius:3px;background:radial-gradient(circle at 35% 30%,#7a5a2a,#2b1d0a);border:1px solid #c9973a;font-size:15px}
+.menu summary .rot{font:20px Metamorphous,Georgia,serif;color:#e8e2d2;text-shadow:0 2px 2px #000;letter-spacing:.02em}
+.menu summary:hover .rot{color:#fff}
+.menu details[open] summary{background:linear-gradient(180deg,#6d7380,#3d4049 50%,#30333a)}
+.menu .sub{background:#0f2a1c;border:1px solid #0a0a12;border-top:0;margin:0 2px}
+.menu .sub a{display:block;padding:3px 8px 3px 16px;color:#eee;font:700 12px Verdana,sans-serif;border-bottom:1px solid #0a1a12;position:relative}
+.menu .sub a:before{content:"";position:absolute;left:6px;top:8px;border:4px solid transparent;border-left-color:#c9d7c2;border-right:0}
+.menu .sub a:hover{background:#1b4a31;text-decoration:none;color:#fff}
+
+/* ===== centro ===== */
+.faixaTopo{display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:space-between;padding:5px 10px;
+ background:linear-gradient(180deg,#9a1d1d,#5e0c0c);border:1px solid #2a0505;color:#fff;font:700 11px Verdana,sans-serif;text-shadow:0 1px 0 #000}
+.faixaTopo span{display:inline-flex;align-items:center;gap:6px}
+.faixaTopo a{color:#fff;font-weight:700}
+.ponto{width:8px;height:8px;border-radius:50%;background:#59e36a;box-shadow:0 0 8px #59e36a}
+
+.bloco{margin-top:14px}
+.bloco .dentro{background:var(--perg)}
+.cabVerde{padding:3px 10px;background:linear-gradient(180deg,var(--verdeCab2),var(--verdeCab));border-bottom:2px solid #0b1a08;
+ font:24px/1.15 Metamorphous,Georgia,serif;color:#f3eed8;text-shadow:0 2px 2px #000;letter-spacing:.02em}
+
+/* ticker */
+.ticker{list-style:none;margin:0;padding:6px}
+.ticker li{display:flex;gap:6px;align-items:flex-start;padding:2px 4px;border:1px solid #d6c19a;background:linear-gradient(180deg,#f8eed8,#efe0c0);margin-bottom:2px;cursor:pointer}
+.ticker li .ico{flex:none;width:16px;height:16px;margin-top:1px;border:1px solid #5a4630;display:grid;place-items:center;font:700 9px Verdana;color:#fff}
+.ic-n{background:#7d1414}.ic-c{background:#1f5a24}.ic-s{background:#1c3cc9}
+.ticker li .txt{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ticker li.aberto .txt{white-space:normal}
+.ticker li .mais{flex:none;width:12px;height:12px;margin-top:3px;background:#1f5a24;border:1px solid #0b1a08;color:#fff;font:700 10px/10px Verdana;text-align:center}
+.ticker li.aberto .mais{background:#7d1414}
+
+/* noticias */
+.news{padding:10px}
+.tituloVermelho{display:flex;align-items:center;gap:8px;padding:6px 10px;background:linear-gradient(180deg,var(--vermelho2),var(--vermelho));border:1px solid #2a0505;color:#fff;text-shadow:0 1px 0 #000}
+.tituloVermelho .d{font-size:11px;opacity:.95}
+.tituloVermelho b{font:15px Metamorphous,Georgia,serif;letter-spacing:.02em}
+.corpo{padding:12px 6px 4px;overflow:hidden}
+.corpo p{margin:0 0 11px}
+.capitular:first-letter{float:left;font:700 44px/.8 "Cinzel Decorative",Georgia,serif;color:#5a1a08;padding:6px 6px 0 0}
+.ilustra{float:right;width:230px;max-width:44%;margin:0 0 8px 14px}
+
+.tabela{width:100%;border-collapse:collapse;margin:6px 0 10px;background:#fbf3e1}
+.tabela th{background:linear-gradient(180deg,#5a4128,#3d2a16);color:#f6e6c6;font:700 11px Verdana;text-transform:uppercase;letter-spacing:.05em;text-align:left;padding:6px 8px;border:1px solid #2a1c0e}
+.tabela td{padding:6px 8px;border:1px solid var(--linha);vertical-align:top}
+.tabela tr:nth-child(even) td{background:#f1e2c4}
+.tabela .w{font-family:Consolas,monospace;font-weight:700;color:#7a2d08;white-space:nowrap}
+.voc{font:700 10px Verdana;text-transform:uppercase;letter-spacing:.06em;color:var(--tinta2)}
+
+.sist{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:8px}
+.sist div{border:1px solid var(--linha);background:#fbf3e1;padding:8px 10px}
+.sist h3{font:16px Metamorphous,Georgia,serif;margin:0 0 3px;display:flex;justify-content:space-between;gap:6px;align-items:center;color:#3a2410}
+.sist p{margin:0;font-size:12px;color:var(--tinta2)}
+.tag{font:700 9px Verdana;text-transform:uppercase;letter-spacing:.05em;padding:2px 6px;border-radius:2px;background:#d9c49b;color:#5b4630;white-space:nowrap}
+.tag.on{background:#1f5a24;color:#fff}
+
+.passos{margin:0 0 10px;padding-left:20px}.passos li{margin:4px 0}
+.aviso{font-size:12px;background:#f7dccf;border:1px solid #b06a50;padding:6px 10px;margin:0 0 10px}
+details.faq{border-bottom:1px solid var(--linha);padding:6px 0}
+details.faq summary{cursor:pointer;font-weight:700;color:#3a2410}
+details.faq p{margin:5px 0 2px}
+
+/* ===== coluna direita ===== */
+.lado{margin-bottom:16px}
+.cabLado{display:flex;align-items:center;justify-content:center;gap:6px;padding:3px 6px;border:1px solid #0a0a12;
+ font:17px Metamorphous,Georgia,serif;color:#fff;text-shadow:0 2px 2px #000;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.cab-roxo{background:linear-gradient(180deg,#9a2a8c,#5a1052)}
+.cab-vinho{background:linear-gradient(180deg,#a3243a,#5e0c1c)}
+.cab-azul{background:linear-gradient(180deg,#1e7fa3,#0c4660)}
+.cab-verde{background:linear-gradient(180deg,#3b8a2a,#1c4a12)}
+.cab-ouro{background:linear-gradient(180deg,#c9922a,#6b4508)}
+.ladoCorpo{background:linear-gradient(180deg,#efe0bd,#d9c497);border:1px solid #0a0a12;border-top:0;padding:8px;text-align:center;color:var(--tinta)}
+.relogio{font:700 26px/1 Georgia,serif;color:#7d1414;letter-spacing:.02em}
+.relogio small{display:flex;justify-content:space-around;font:10px Verdana;color:var(--tinta2);margin-top:3px}
+.loja{background:radial-gradient(circle at 50% 35%,#3a2a6a,#120b2a);color:#fff;padding:10px 8px}
+.loja b{display:block;font:15px Metamorphous,Georgia,serif;color:#ffe08a;margin-bottom:4px}
+.loja .moedas{display:block;width:88px;height:88px;margin:6px auto;filter:drop-shadow(0 0 10px rgba(178,92,255,.6))}
+.btLoja{display:block;margin-top:6px;padding:5px;border-radius:3px;border:1px solid #0d1b66;background:linear-gradient(180deg,#5d82ff,#1534b8);color:#fff;font:700 12px Verdana;text-decoration:none!important;box-shadow:0 0 0 1px #ffd15a}
+.info{text-align:left;font-size:11px}
+.info dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 8px}
+.info dt{color:var(--tinta2)}.info dd{margin:0;text-align:right;font-weight:700}
+.info ul{margin:0;padding-left:15px}.info li{margin:2px 0}
+.info code{color:#7a2d08;font-weight:700}
+.redes{display:flex;gap:8px;justify-content:center}
+.redes a{width:34px;height:34px;display:grid;place-items:center;border-radius:4px;color:#fff;font:700 15px Verdana;text-decoration:none}
+
+footer{position:relative;z-index:1;text-align:center;color:#e8e2cc;text-shadow:0 1px 2px #000;font:11px/1.6 Verdana,sans-serif;padding:0 10px 30px}
+footer a{color:#ffd88a}
+
+@media (max-width:1020px){
+ .pagina{grid-template-columns:minmax(0,1fr);max-width:760px}
+ .esq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+ .esq>*,.dir>*,
+ .esq .menu{grid-column:1/-1}
+ .dir{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .lado{margin:0}
+}
+@media (max-width:560px){
+ .esq{grid-template-columns:minmax(0,1fr)}
+ .dir{grid-template-columns:minmax(0,1fr)}
+ .faixaTopo{justify-content:center;text-align:center}
+ .sist{grid-template-columns:1fr}
+ .ilustra{float:none;display:block;margin:0 auto 8px;max-width:70%}
+ .cabVerde{font-size:20px}
+}
+</style>
+</head>
+<body>
+
+<!-- Fundo: paisagem do KotterOT (o letreiro do topo fica livre) -->
+<div class="fundo" aria-hidden="true"></div>
+
+<div class="pagina">
+
+ <!-- ===================== ESQUERDA ===================== -->
+ <aside class="esq">
+  <h1 class="somenteLeitor">KotterOT</h1>
+
+  <div class="moldura caixaBt">
+   <div class="dentro">
+    <a class="btAzul" href="http://mcgraw-retrieved.tun.ply.gg:46739/conta" target="_blank" rel="noopener">Login</a>
+    <a class="btPeq" href="http://mcgraw-retrieved.tun.ply.gg:46739/criar-conta" target="_blank" rel="noopener">Criar conta</a>
+   </div>
+  </div>
+
+  <div class="moldura caixaBt">
+   <div class="dentro">
+    <a class="btAzul" href="/download/KotterOT.zip" download>Download</a>
+    <span class="btPeq">Windows · 44 MB</span>
+   </div>
+  </div>
+
+  <nav class="moldura menu" aria-label="Menu">
+   <div class="dentro">
+    <details open>
+     <summary><span class="ico">📜</span><span class="rot">Notícias</span></summary>
+     <div class="sub">
+      <a href="#ticker">Últimas novidades</a>
+      <a href="#news">Notícia em destaque</a>
+      <a href="#sistemas">Sistemas do servidor</a>
+     </div>
+    </details>
+    <details open>
+     <summary><span class="ico">👤</span><span class="rot">Conta</span></summary>
+     <div class="sub">
+      <a href="http://mcgraw-retrieved.tun.ply.gg:46739/conta" target="_blank" rel="noopener">Minha conta</a>
+      <a href="http://mcgraw-retrieved.tun.ply.gg:46739/criar-conta" target="_blank" rel="noopener">Criar conta</a>
+      <a href="http://mcgraw-retrieved.tun.ply.gg:46739/conta" target="_blank" rel="noopener">Criar personagem</a>
+      <a href="/download/KotterOT.zip" download>Baixar cliente</a>
+     </div>
+    </details>
+    <details>
+     <summary><span class="ico">🪙</span><span class="rot">Loja</span></summary>
+     <div class="sub">
+      <a href="http://mcgraw-retrieved.tun.ply.gg:46739/conta#coins" target="_blank" rel="noopener">Comprar Koin</a>
+      <a href="#loja">Como funciona</a>
+     </div>
+    </details>
+    <details>
+     <summary><span class="ico">📖</span><span class="rot">Biblioteca</span></summary>
+     <div class="sub">
+      <a href="#magias">Magias exclusivas</a>
+      <a href="#raridade">Raridade e pedras</a>
+      <a href="#comandos">Comandos</a>
+      <a href="#servidor">Informações do servidor</a>
+     </div>
+    </details>
+    <details>
+     <summary><span class="ico">🧭</span><span class="rot">Guias</span></summary>
+     <div class="sub">
+      <a href="#jogar">Como começar</a>
+      <a href="#faq">Perguntas frequentes</a>
+     </div>
+    </details>
+    <details>
+     <summary><span class="ico">💬</span><span class="rot">Comunidade</span></summary>
+     <div class="sub">
+      <a href="https://wa.me/5511997623229?text=Oi!%20Estou%20jogando%20o%20KotterOT%20e..." target="_blank" rel="noopener">WhatsApp</a>
+      <a href="/">Studio Vortex</a>
+     </div>
+    </details>
+    <details>
+     <summary><span class="ico">🛟</span><span class="rot">Suporte</span></summary>
+     <div class="sub">
+      <a href="#faq">Ajuda rápida</a>
+      <a href="https://wa.me/5511997623229?text=Preciso%20de%20ajuda%20no%20KotterOT" target="_blank" rel="noopener">Falar com a equipe</a>
+     </div>
+    </details>
+   </div>
+  </nav>
+ </aside>
+
+ <!-- ===================== CENTRO ===================== -->
+ <main class="centro">
+
+  <div class="moldura">
+   <div class="faixaTopo">
+    <span><i class="ponto"></i> Servidor online · Beta aberto</span>
+    <span>Versão 15.11 · Non-PvP · Thais</span>
+    <span><a href="http://mcgraw-retrieved.tun.ply.gg:46739/conta" target="_blank" rel="noopener">⚔ Minha conta</a></span>
+   </div>
+  </div>
+
+  <section class="moldura bloco" id="ticker">
+   <div class="dentro">
+    <div class="cabVerde">News Ticker</div>
+    <ul class="ticker">
+     <li><span class="ico ic-n">N</span><span class="txt">07/12/2026 - Chegou a <b>VIP</b>: compre na Store (VIP Shop) com Koins e ganhe <b>+10% de experiencia</b> e <b>+20 de velocidade</b>. A Premium continua de graca para todos. Digite <b>!vip</b> para ver a sua.</span><span class="mais">+</span></li>
+     <li><span class="ico ic-n">N</span><span class="txt">06/12/2026 - Agora você pode comprar <b>Koin</b> no PIX e o pagamento cai na conta na hora. Clique em <b>Login</b> para entrar na sua conta: lá você vê seus personagens, cria novos e compra coins.</span><span class="mais">+</span></li>
+     <li><span class="ico ic-n">N</span><span class="txt">06/12/2026 - O <b>KotterBOT</b> (antigo RTCaster) ganhou as abas <b>Cave Bot</b> e <b>Autoloot</b>. Na Store chegou a <b>Loot Pouch</b>: todo o loot que o Autoloot pegar vai direto para ela, filtrado pela lista do próprio jogo.</span><span class="mais">+</span></li>
+     <li><span class="ico ic-n">N</span><span class="txt">06/12/2026 - Chegou o <b>Passe de Batalha</b>: 30 níveis por temporada, missões diárias e semanais, trilha grátis e trilha Premium por 1.000 Koins. Digite <b>!passe</b>. Também chegaram o <b>KotterBOT</b> (ataque e cura automáticos, botão na barra de cima), a <b>troca automática de gold</b> (!trocargold) e o mapa completo liberado.</span><span class="mais">+</span></li>
+     <li><span class="ico ic-n">N</span><span class="txt">06/12/2026 - Chegou o <b>Mercado de Raridade</b>: compre e venda itens raros entre jogadores sem perder nenhum bônus. Digite <b>!mercado</b>. Itens raros não aparecem mais na venda dos NPCs, e os PKs agora avisam antes de surgir.</span><span class="mais">+</span></li>
+     <li><span class="ico ic-n">N</span><span class="txt">06/12/2026 - Novo sistema de pedras: <b>10 pedras</b> que acumulam na sua bolsa, <b>slots de bônus</b> por raridade (até 5 no Mítico) e uma janela no botão direito do item para trocar todos os bônus ou só um.</span><span class="mais">+</span></li>
+     <li><span class="ico ic-s">S</span><span class="txt">06/12/2026 - Skill em camadas: <b>20x até skill 80</b>, 15x até 100 e 10x depois disso. Potions agora podem não deixar frasco vazio: digite <b>!frasco</b>.</span><span class="mais">+</span></li>
+     <li><span class="ico ic-n">N</span><span class="txt">06/12/2026 - Chegaram os <b>Bosses Diários</b>, os <b>Monstros de Elite</b> e os <b>Monstros PK</b> de caveira verde, vermelha e preta!</span><span class="mais">+</span></li>
+     <li><span class="ico ic-c">C</span><span class="txt">06/12/2026 - O <b>beta aberto</b> começou! Cinco magias exclusivas já estão no ar: digite <b>!magias</b> no jogo.</span><span class="mais">+</span></li>
+    </ul>
+   </div>
+  </section>
+
+  <section class="moldura bloco" id="news">
+   <div class="dentro">
+    <div class="cabVerde">News</div>
+    <div class="news">
+     <div class="tituloVermelho"><span class="d">06/12/2026 -</span><b>O KotterOT abriu as portas</b></div>
+     <div class="corpo">
+      <!-- ilustração original: baú com pedras de raridade -->
+      <svg class="ilustra" viewBox="0 0 240 190" aria-hidden="true">
+       <defs>
+        <linearGradient id="madeira" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a5a22"/><stop offset="1" stop-color="#4a2408"/></linearGradient>
+        <radialGradient id="brilho" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff2b0"/><stop offset="1" stop-color="#ffb000" stop-opacity="0"/></radialGradient>
+       </defs>
+       <ellipse cx="120" cy="172" rx="100" ry="14" fill="#7b9a3a" opacity=".55"/>
+       <circle cx="120" cy="92" r="80" fill="url(#brilho)" opacity=".7"/>
+       <path d="M46 100 Q120 40 194 100 L194 112 L46 112 Z" fill="url(#madeira)" stroke="#2a1404" stroke-width="3"/>
+       <rect x="46" y="108" width="148" height="62" rx="4" fill="url(#madeira)" stroke="#2a1404" stroke-width="3"/>
+       <rect x="110" y="104" width="20" height="26" rx="3" fill="#e0b040" stroke="#5a3a04" stroke-width="2"/>
+       <g stroke="#5a3a04" stroke-width="5" fill="none"><path d="M60 108 V168"/><path d="M180 108 V168"/></g>
+       <circle cx="82" cy="98" r="10" fill="#3ccf4e" stroke="#0f4a16" stroke-width="2"/>
+       <circle cx="104" cy="86" r="10" fill="#4aa3ff" stroke="#0c3a6e" stroke-width="2"/>
+       <circle cx="126" cy="82" r="10" fill="#b25cff" stroke="#46146e" stroke-width="2"/>
+       <circle cx="148" cy="88" r="10" fill="#ffc531" stroke="#6b4a04" stroke-width="2"/>
+       <circle cx="166" cy="100" r="10" fill="#ff3b3b" stroke="#6e0c0c" stroke-width="2"/>
+       <g fill="#fff" opacity=".8"><circle cx="79" cy="95" r="3"/><circle cx="101" cy="83" r="3"/><circle cx="123" cy="79" r="3"/><circle cx="145" cy="85" r="3"/><circle cx="163" cy="97" r="3"/></g>
+      </svg>
+      <p class="capitular">Bem-vindo, aventureiro! O KotterOT é um servidor de Tibia na versão 15.11, feito para quem gosta do jogo de sempre, mas com uma pitada de coisa nova. Cada vocação ganhou um poder que não existe em nenhum outro lugar, e o servidor cresce aos poucos, com sistemas novos entrando um de cada vez.</p>
+      <p>Seu personagem nasce no <b>level 8, em Thais</b>, com <b>todas as magias liberadas</b>. O servidor é <b>Non-PvP</b>: ninguém ataca você. A experiência vai de 100x no começo até 5x nos levels mais altos, a skill vai de 20x a 10x, loot 2x, e todo mundo é premium.</p>
+      <p>Estamos em <b>beta aberto</b>: crie sua conta, jogue e conte o que achou. Bugs, ideias e reclamações ajudam a decidir o que vem depois.</p>
+      <p><b>Nos vemos em Thais!</b><br>— Equipe KotterOT</p>
+     </div>
+
+     <div class="tituloVermelho" id="magias"><span class="d">Biblioteca -</span><b>Magias exclusivas</b></div>
+     <div class="corpo">
+      <p>Fale as palavras mágicas no chat do jogo. As magias de ataque e cura pedem level 20.</p>
+      <table class="tabela">
+       <thead><tr><th>Magia</th><th>Palavras</th><th>Efeito</th></tr></thead>
+       <tbody>
+        <tr><td><b>Explosão Solar</b><br><span class="voc">Sorcerer</span></td><td class="w">exevo ramirez</td><td>Explosão de fogo em volta de você, com fogos de artifício no final.</td></tr>
+        <tr><td><b>Bênção da Natureza</b><br><span class="voc">Druid</span></td><td class="w">exura ramirez</td><td>Cura forte, tira a paralisia e deixa você mais rápido por 10 segundos.</td></tr>
+        <tr><td><b>Terremoto</b><br><span class="voc">Knight</span></td><td class="w">exori ramirez</td><td>Golpe com a arma que faz o chão tremer e acerta todos em volta.</td></tr>
+        <tr><td><b>Raio Sagrado</b><br><span class="voc">Paladin</span></td><td class="w">exevo san ramirez</td><td>Raio de luz sagrada em linha reta, na direção em que você olha.</td></tr>
+        <tr><td><b>Voltar pra Casa</b><br><span class="voc">Todas · level 8</span></td><td class="w">utevo ramirez</td><td>Leva você ao templo da sua cidade. Não funciona durante combate.</td></tr>
+       </tbody>
+      </table>
+     </div>
+
+     <div class="tituloVermelho" id="raridade"><span class="d">Biblioteca -</span><b>Raridade e pedras</b></div>
+     <div class="corpo">
+      <p>Equipamentos caem com raridade e brilham na cor dela: <b style="color:#2a8a36">Incomum</b> (1 slot), <b style="color:#1f6fd1">Raro</b> (2), <b style="color:#7a2fc0">Épico</b> (3), <b style="color:#b07a08">Lendário</b> (4) e <b style="color:#c01818">Mítico</b> (5). Cada slot recebe um bônus: vida, mana, crítico, roubo de vida ou de mana, velocidade, skills, magic level, dano ou resistência.</p>
+      <p>As <b>10 pedras</b> ficam guardadas na sua bolsa. Para usar, clique com o <b>botão direito no item</b> e escolha <b>Pedras de raridade</b>. Itens raros podem ser vendidos para outros jogadores no <b>!mercado</b>.</p>
+     </div>
+
+     <div class="tituloVermelho" id="sistemas"><span class="d">Servidor -</span><b>Sistemas</b></div>
+     <div class="corpo">
+      <div class="sist">
+       <div><h3>Bosses Diários <span class="tag on">No ar</span></h3><p>Quatro chefes (level 30, 50, 80 e 120+) às 14h e 21h. Digite <b>!boss</b> para ir até eles.</p></div>
+       <div><h3>Monstros de Elite <span class="tag on">No ar</span></h3><p>Um monstro desperta mais forte, com loot e exp extra.</p></div>
+       <div><h3>Monstros PK <span class="tag on">No ar</span></h3><p>Versões de caveira verde, vermelha ou preta que deixam pedras ao morrer.</p></div>
+       <div><h3>Mercado de Raridade <span class="tag on">No ar</span></h3><p>Compra e venda de itens raros entre jogadores: <b>!mercado</b>.</p></div>
+       <div><h3>Treino Inteligente <span class="tag">Em breve</span></h3><p>Área segura com bônus para subir skill.</p></div>
+       <div><h3>Crafting <span class="tag">Em breve</span></h3><p>Fabrique equipamentos com materiais das hunts.</p></div>
+      </div>
+     </div>
+
+     <div class="tituloVermelho" id="jogar"><span class="d">Guia -</span><b>Como começar</b></div>
+     <div class="corpo">
+      <ol class="passos">
+       <li><b>Crie sua conta</b> em <a href="http://mcgraw-retrieved.tun.ply.gg:46739/criar-conta" target="_blank" rel="noopener">Criar conta</a>: e-mail, senha, nome do personagem e vocação.</li>
+       <li><b>Baixe o jogo</b> no botão <a href="/download/KotterOT.zip" download>Download</a>, clique com o botão direito no arquivo e escolha <i>Extrair tudo</i>.</li>
+       <li><b>Abra o KotterOT.exe.</b> Na primeira vez ele baixa os gráficos: clique em Sim e espere.</li>
+       <li><b>Entre com seu e-mail e senha,</b> escolha o personagem e bom jogo!</li>
+      </ol>
+      <p class="aviso">O Windows pode mostrar "O Windows protegeu o computador". Clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>.</p>
+     </div>
+
+     <div class="tituloVermelho" id="loja"><span class="d">Loja -</span><b>Koin</b></div>
+     <div class="corpo">
+      <img src="ramiro-coin.png?v=2" alt="Koin" width="96" height="96" style="float:left;margin:0 14px 6px 0;filter:drop-shadow(0 2px 6px rgba(60,20,90,.45))">
+      <p>Koin é a moeda da Store do jogo. Clique em <b>Login</b>, entre na sua conta e escolha um pacote: R$ 5 = 200 coins, R$ 10 = 400, R$ 25 = 1.000, R$ 50 = 2.000 e R$ 100 = 4.000. Pague no PIX e as coins caem na conta na hora.</p>
+     </div>
+
+     <div class="tituloVermelho" id="faq"><span class="d">Suporte -</span><b>Perguntas frequentes</b></div>
+     <div class="corpo">
+      <details class="faq"><summary>Precisa pagar para jogar?</summary><p>Não. O jogo é gratuito e todo mundo é premium. As Koins são opcionais, só para a Store.</p></details>
+      <details class="faq"><summary>Funciona no celular ou no Mac?</summary><p>Por enquanto, só no Windows.</p></details>
+      <details class="faq"><summary>A página da conta aparece como "Não segura". É normal?</summary><p>Sim. Ela fica no próprio servidor do jogo e ainda não tem certificado https. Use uma senha que você não usa em outros sites.</p></details>
+      <details class="faq"><summary>O jogo diz que não conseguiu conectar.</summary><p>O servidor pode estar em manutenção. Espere alguns minutos e tente de novo, ou chame a gente no WhatsApp.</p></details>
+      <details class="faq"><summary>Paguei o PIX e as coins não apareceram.</summary><p>Normalmente caem em poucos segundos. Se passar de 5 minutos, mande o comprovante no WhatsApp.</p></details>
+     </div>
+    </div>
+   </div>
+  </section>
+ </main>
+
+ <!-- ===================== DIREITA ===================== -->
+ <aside class="dir">
+  <div class="lado">
+   <div class="cabLado cab-roxo">Próximo Boss</div>
+   <div class="ladoCorpo">
+    <div class="relogio" id="relogio">--:--:--</div>
+    <small style="display:block;font:10px Verdana;color:#5a4630;margin-top:4px">Bosses Diários às 14h e 21h</small>
+   </div>
+  </div>
+
+  <div class="lado">
+   <div class="cabLado cab-vinho">Loja</div>
+   <div class="ladoCorpo loja">
+    <b>Koin</b>
+    <img class="moedas" src="ramiro-coin.png?v=2" alt="Koin" width="88" height="88">
+    pague no PIX, cai na hora
+    <a class="btLoja" href="http://mcgraw-retrieved.tun.ply.gg:46739/conta#coins" target="_blank" rel="noopener">Comprar coins</a>
+   </div>
+  </div>
+
+  <div class="lado" id="servidor">
+   <div class="cabLado cab-azul">Servidor</div>
+   <div class="ladoCorpo info">
+    <dl>
+     <dt>Versão</dt><dd>15.11</dd>
+     <dt>Tipo</dt><dd>Non-PvP</dd>
+     <dt>Exp 1–100</dt><dd>100x</dd>
+     <dt>Exp 101–250</dt><dd>50x</dd>
+     <dt>Exp 251–500</dt><dd>25x</dd>
+     <dt>Exp 501–750</dt><dd>15x</dd>
+     <dt>Exp 751–1000</dt><dd>10x</dd>
+     <dt>Exp 1001+</dt><dd>5x</dd>
+     <dt>Skill até 80</dt><dd>20x</dd>
+     <dt>Skill 81–100</dt><dd>15x</dd>
+     <dt>Skill 101+</dt><dd>10x</dd>
+     <dt>Magic level</dt><dd>5x</dd>
+     <dt>Loot</dt><dd>2x</dd>
+     <dt>Premium</dt><dd>Grátis</dd>
+    </dl>
+   </div>
+  </div>
+
+  <div class="lado" id="comandos">
+   <div class="cabLado cab-verde">Comandos</div>
+   <div class="ladoCorpo info">
+    <ul>
+     <li><code>!magias</code> magias</li>
+     <li><code>!boss</code> bosses diários</li>
+     <li><code>!raridade</code> raridade</li>
+     <li><code>!pedra</code> bolsa de pedras</li>
+     <li><code>!mercado</code> mercado</li>
+     <li><code>!passe</code> passe de batalha</li>
+     <li><code>!trocargold</code> troca automática de gold</li>
+     <li><code>!autoloot on</code> autoloot</li>
+     <li><code>!vip</code> sua VIP</li>
+     <li><code>!coins</code> seu saldo</li>
+     <li><code>!frasco</code> sem frasco vazio</li>
+     <li><b>Espaço</b> ataca o mais perto</li>
+     <li><b>Ctrl+clique</b> troca moedas</li>
+    </ul>
+   </div>
+  </div>
+
+  <div class="lado">
+   <div class="cabLado cab-ouro">Redes</div>
+   <div class="ladoCorpo">
+    <div class="redes">
+     <a href="https://wa.me/5511997623229?text=Oi!%20Estou%20jogando%20o%20KotterOT%20e..." target="_blank" rel="noopener" style="background:#25a244" aria-label="WhatsApp">W</a>
+     <a href="/" style="background:#3b2a6a" aria-label="Studio Vortex">S</a>
+    </div>
+   </div>
+  </div>
+ </aside>
+</div>
+
+<footer>
+ © 2026 KotterOT · um projeto <a href="/">Studio Vortex</a><br>
+ Projeto de fãs, sem vínculo com a CipSoft. Tibia é marca registrada da CipSoft GmbH.
+</footer>
+
+<script>
+// News Ticker: clique para abrir/fechar a notícia inteira
+document.querySelectorAll('.ticker li').forEach(function (li) {
+ li.addEventListener('click', function () {
+  li.classList.toggle('aberto');
+  li.querySelector('.mais').textContent = li.classList.contains('aberto') ? '–' : '+';
+ });
+});
+// Contagem para o próximo Boss Diário (14h e 21h, horário de Brasília = UTC-3)
+(function () {
+ var el = document.getElementById('relogio');
+ function proximo() {
+  var agora = Date.now();
+  var br = new Date(agora - 3 * 3600 * 1000); // relógio de Brasília em campos UTC
+  var base = Date.UTC(br.getUTCFullYear(), br.getUTCMonth(), br.getUTCDate());
+  var horas = [14, 21, 38];
+  for (var i = 0; i < horas.length; i++) {
+   var alvo = base + horas[i] * 3600 * 1000 + 3 * 3600 * 1000;
+   if (alvo > agora) return alvo;
+  }
+ }
+ function dois(n) { return (n < 10 ? '0' : '') + n; }
+ function tique() {
+  var s = Math.max(0, Math.floor((proximo() - Date.now()) / 1000));
+  el.textContent = dois(Math.floor(s / 3600)) + ':' + dois(Math.floor(s / 60) % 60) + ':' + dois(s % 60);
+ }
+ tique(); setInterval(tique, 1000);
+})();
+</script>
+</body>
+</html>

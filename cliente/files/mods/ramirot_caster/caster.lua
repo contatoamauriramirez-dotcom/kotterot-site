@@ -681,7 +681,7 @@ local function atualizarParty()
     local n = 0
     if player then
         for _, c in ipairs(espectadores(player:getPosition(), true) or {}) do
-            if c:isPlayer() and c ~= player and (c:getShield() or 0) > 0 then
+            if c:isPlayer() and c ~= player and ((c:getShield() or 0) > 0 or (c.isPartyMember and c:isPartyMember())) then
                 local w = g_ui.createWidget('RbPonto', lista)
                 w.nome = c:getName()
                 w:setText(c:getName() .. '  ' .. c:getHealthPercent() .. '%')
@@ -2200,7 +2200,7 @@ local function criarAbas()
     local abas = W('abas')
     local defs = {
         { id = 'cura', nome = 'Cura', magia = 'Intense Healing' },
-        { id = 'ataque', nome = 'RamirCaster', magia = 'Rage of the Skies' },
+        { id = 'ataque', nome = 'Kaster', magia = 'Rage of the Skies' },
         { id = 'cave', nome = 'Cave Bot', imagem = '/images/topbuttons/minimap' },
         { id = 'loot', nome = 'Loot', item = 23721 },
     }

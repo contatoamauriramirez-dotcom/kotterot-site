@@ -87,6 +87,10 @@ a:hover{text-decoration:underline}
 .faixaTopo span{display:inline-flex;align-items:center;gap:6px}
 .faixaTopo a{color:#fff;font-weight:700}
 .ponto{width:8px;height:8px;border-radius:50%;background:#59e36a;box-shadow:0 0 8px #59e36a}
+.ponto.off{background:#e35959;box-shadow:0 0 8px #e35959}
+.statusLinha{display:flex;align-items:center;justify-content:center;gap:6px;font:bold 11px Verdana,sans-serif}
+.qtdOn{font:bold 34px Georgia,serif;color:#3b2a14;line-height:1.1;margin:4px 0 0}
+.subOn{display:block;font:10px Verdana,sans-serif;color:#5a4630}
 
 .bloco{margin-top:14px}
 .bloco .dentro{background:var(--perg)}
@@ -268,7 +272,7 @@ footer a{color:#ffd88a}
 
   <div class="moldura">
    <div class="faixaTopo">
-    <span><i class="ponto"></i> Servidor online · Beta aberto</span>
+    <span><i class="ponto" id="pontoTopo"></i> <span id="txtTopo">Servidor online</span> · Beta aberto</span>
     <span>Versão 15.11 · Non-PvP · Thais</span>
     <span><a href="/login" target="_blank" rel="noopener">⚔ Minha conta</a></span>
    </div>
@@ -387,6 +391,16 @@ footer a{color:#ffd88a}
 
  <!-- ===================== DIREITA ===================== -->
  <aside class="dir">
+  <div class="lado" id="status">
+   <div class="cabLado cab-verde">Status</div>
+   <div class="ladoCorpo">
+    <div class="statusLinha"><i class="ponto" id="pontoLado"></i> <b id="estadoOn">Servidor online</b></div>
+    <div class="qtdOn" id="qtdOn">–</div>
+    <small class="subOn">jogadores online agora</small>
+    <small class="subOn" id="recOn"></small>
+   </div>
+  </div>
+
   <div class="lado">
    <div class="cabLado cab-roxo">Próximo Boss</div>
    <div class="ladoCorpo">
@@ -492,6 +506,26 @@ document.querySelectorAll('.ticker li').forEach(function (li) {
   el.textContent = dois(Math.floor(s / 3600)) + ':' + dois(Math.floor(s / 60) % 60) + ':' + dois(s % 60);
  }
  tique(); setInterval(tique, 1000);
+})();
+// Jogadores online (atualiza a cada minuto)
+(function () {
+ var q = document.getElementById('qtdOn'), est = document.getElementById('estadoOn'), rec = document.getElementById('recOn');
+ var p1 = document.getElementById('pontoTopo'), p2 = document.getElementById('pontoLado'), topo = document.getElementById('txtTopo');
+ function mostra(d) {
+  var on = d && d.online;
+  [p1, p2].forEach(function (p) { p.classList.toggle('off', !on); });
+  if (!on) { q.textContent = '0'; est.textContent = 'Servidor offline'; topo.textContent = 'Servidor offline'; return; }
+  var n = d.jogadores || 0;
+  q.textContent = n;
+  est.textContent = 'Servidor online';
+  topo.textContent = n + (n === 1 ? ' jogador online' : ' jogadores online');
+  if (d.recorde) rec.textContent = 'Recorde: ' + d.recorde;
+ }
+ function busca() {
+  fetch('/status.json', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+   .then(mostra).catch(function () { q.textContent = '–'; });
+ }
+ busca(); setInterval(busca, 60000);
 })();
 </script>
 </body>

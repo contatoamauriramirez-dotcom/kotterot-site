@@ -1,0 +1,34 @@
+{
+  "destaque": {
+    "tipo": "NOTICIAS",
+    "titulo": "Dungeons do Folclore chegaram!",
+    "texto": "Enfrente Curupira, Cuca, Lobisomem, Boiuna, Iara, Boitata, Boto, Mula sem Cabeca, Caipora e o lendario Saci-Perere. Cada boss deixa o seu bau exclusivo, com chance de itens com raridade e ate itens sanguineos.",
+    "data": "29 DEZ"
+  },
+  "itens": [
+    {
+      "tipo": "ATUALIZACOES",
+      "titulo": "Hunt Finder com rota guiada",
+      "data": "29 DEZ",
+      "texto": "A barra de rota agora diz o proximo passo (cidade, escada, barco) e um caminho de luz no chao leva voce andar por andar ate a hunt."
+    },
+    {
+      "tipo": "NOTICIAS",
+      "titulo": "Recompensas diarias novas",
+      "data": "29 DEZ",
+      "texto": "O totem agora da XP boost de 30 minutos, cartas de prey e exercise weapon de 8 horas (voce escolhe a arma)."
+    },
+    {
+      "tipo": "ATUALIZACOES",
+      "titulo": "Baus novos dos bosses",
+      "data": "29 DEZ",
+      "texto": "Os 10 baus das dungeons ganharam visual novo e animacao propria, e a Mystic Bag ganhou sprite animada."
+    },
+    {
+      "tipo": "ATUALIZACOES",
+      "titulo": "Paralyze desativado",
+      "data": "27 DEZ",
+      "texto": "Nenhum monstro deixa mais o jogador paralisado."
+    }
+  ]
+}

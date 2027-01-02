@@ -337,6 +337,16 @@ local function setup()
         end
     end
 
+    -- KotterOT: o cliente sempre abre com o som geral (Master Volume) em 0%.
+    -- O volume de antes fica guardado: o botao de som no topo volta para ele.
+    local volumeAntes = g_settings.getNumber('soundMaster', 25)
+    if volumeAntes > 0 then
+        g_settings.set('soundMasterLastVolume', volumeAntes)
+        options.soundMaster.lastVolume = volumeAntes
+    end
+    setOption('soundMaster', 0, true)
+    g_settings.set('soundMaster', 0)
+
     -- KotterOT: sempre abre com Classic Controls e "Enter desativa o chat"
     g_settings.set('mouseControlMode', 1)
     g_settings.set('classicControl', true)

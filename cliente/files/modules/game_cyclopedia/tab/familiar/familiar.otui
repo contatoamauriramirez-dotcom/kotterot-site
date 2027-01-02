@@ -1,0 +1,235 @@
+FamiliarLinha < Panel
+  height: 25
+  UIWidget
+    id: icone
+    size: 16 16
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+  Label
+    id: nome
+    anchors.left: icone.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 7
+    width: 150
+    font: verdana-11px-antialised
+    color: #c8c8c8
+  Label
+    id: valor
+    anchors.left: nome.right
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    font: verdana-11px-antialised
+    color: #e0e0e0
+  UIWidget
+    id: linha
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    height: 1
+    background-color: #1e1e1e
+
+FamiliarSlot < UIWidget
+  size: 80 104
+  Label
+    id: titulo
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    text-align: center
+    font: verdana-11px-antialised
+    color: #c8c8c8
+  UIWidget
+    id: caixa
+    anchors.top: titulo.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 5
+    size: 50 50
+    background-color: #2a2a2a
+    border-width: 2
+    border-color: #141414
+  UIWidget
+    id: moldura
+    anchors.fill: caixa
+    margin: 2
+    border-width: 1
+    border-color: #5a5a5a
+    phantom: true
+  UIWidget
+    id: icone
+    anchors.centerIn: caixa
+    size: 32 32
+    phantom: true
+  Item
+    id: item
+    anchors.centerIn: caixa
+    size: 32 32
+    virtual: true
+    visible: false
+  Label
+    id: aviso
+    anchors.top: caixa.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 5
+    text-align: center
+    font: Verdana-11px-italic
+    color: #8a8a8a
+    text: Em breve
+
+UIWidget
+  id: familiarPage
+  anchors.fill: parent
+
+  MiniPanel
+    id: painelInfo
+    !text: tr('Familiar')
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.bottom: parent.bottom
+    margin-top: 10
+    margin-bottom: 33
+    width: 300
+
+    UIWidget
+      id: vitrine
+      anchors.top: parent.top
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 22
+      size: 226 181
+      image-source: /game_cyclopedia/images/familiar/vitrine
+
+    UICreature
+      id: criatura
+      size: 64 64
+      anchors.horizontalCenter: vitrine.horizontalCenter
+      anchors.bottom: vitrine.bottom
+      margin-bottom: 52
+      visible: false
+
+    Label
+      id: nome
+      anchors.top: vitrine.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 0
+      text-align: center
+      font: verdana-11px-rounded
+      color: #f0c860
+
+    Label
+      id: estado
+      anchors.top: nome.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 3
+      text-align: center
+      font: verdana-11px-antialised
+
+    HorizontalSeparator
+      id: sep
+      anchors.top: estado.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin: 9 10 0 10
+
+    Label
+      id: level
+      anchors.top: sep.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 8
+      text-align: center
+      font: verdana-11px-rounded
+      color: #ffffff
+
+    UIWidget
+      id: barraFundo
+      anchors.top: level.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin: 7 28 0 28
+      height: 14
+      background-color: #1c1c1c
+      border-width: 1
+      border-color: #0c0c0c
+
+    UIWidget
+      id: barraCheia
+      anchors.top: barraFundo.top
+      anchors.left: barraFundo.left
+      anchors.bottom: barraFundo.bottom
+      margin: 2
+      width: 0
+      image-source: /game_cyclopedia/images/familiar/barra
+      image-repeated: true
+      phantom: true
+
+    Label
+      id: barraTexto
+      anchors.top: barraFundo.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 4
+      text-align: center
+      font: verdana-11px-antialised
+      color: #a0a0a0
+
+    UIWidget
+      id: caixaTexto
+      anchors.top: barraTexto.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      margin: 10 8 8 8
+      background-color: #2e2e2e
+      border-width: 1
+      border-color: #1a1a1a
+
+    Label
+      id: explica
+      anchors.left: caixaTexto.left
+      anchors.right: caixaTexto.right
+      anchors.bottom: caixaTexto.bottom
+      margin: 0 10 8 10
+      height: 58
+      text-wrap: true
+      text-align: center
+      font: verdana-11px-antialised
+      color: #a8a8a8
+      text: O familiar comeca no level 200 e ganha a mesma experiencia que voce, sem nunca passar o seu level. A cada level ele ganha mais vida, dano e cura.
+
+  MiniPanel
+    id: painelStatus
+    !text: tr('Atributos')
+    anchors.top: painelInfo.top
+    anchors.left: painelInfo.right
+    anchors.right: parent.right
+    margin-left: 10
+    height: 158
+
+    Panel
+      id: linhas
+      anchors.fill: parent
+      padding: 24 12 4 12
+      layout:
+        type: verticalBox
+        spacing: 0
+
+  MiniPanel
+    id: painelItens
+    !text: tr('Itens do Familiar')
+    anchors.top: painelStatus.bottom
+    anchors.left: painelStatus.left
+    anchors.right: parent.right
+    anchors.bottom: painelInfo.bottom
+    margin-top: 10
+
+    Panel
+      id: slots
+      anchors.fill: parent
+      padding: 28 4 0 4
+      layout:
+        type: grid
+        cell-size: 80 104
+        cell-spacing: 5
+        flow: true

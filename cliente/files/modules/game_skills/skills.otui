@@ -142,6 +142,61 @@ MiniWindow
         !text: tr('XP Gain Rate')
       SkillValueLabel
 
+    SkillButton
+      id: kbLoja
+      height: 15
+      margin-top: 6
+      SkillNameLabel
+        text: XP Boost (Loja)
+      SkillValueLabel
+        text: 00:00
+        color: #ff4a4a
+
+    SkillButton
+      id: kbPergaminho
+      height: 15
+      SkillNameLabel
+        text: Pergaminho x2
+      SkillValueLabel
+        text: 00:00
+        color: #ff4a4a
+
+    SkillButton
+      id: kbXp
+      height: 15
+      SkillNameLabel
+        text: XP x2 (servidor)
+      SkillValueLabel
+        text: 00:00
+        color: #ff4a4a
+
+    SkillButton
+      id: kbLoot
+      height: 15
+      SkillNameLabel
+        text: Loot x2
+      SkillValueLabel
+        text: 00:00
+        color: #ff4a4a
+
+    SkillButton
+      id: kbRespawn
+      height: 15
+      SkillNameLabel
+        text: Respawn x2
+      SkillValueLabel
+        text: 00:00
+        color: #ff4a4a
+
+    SkillButton
+      id: kbRaid
+      height: 15
+      SkillNameLabel
+        text: Raid PK
+      SkillValueLabel
+        text: 00:00
+        color: #ff4a4a
+
     XpBoostButton
       id: xpBoos
 

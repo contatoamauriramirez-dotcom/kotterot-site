@@ -10,6 +10,12 @@
 --                X (fim)   T|mensagem   A (abrir janela)
 --    client   -> L | D;id;dif | J;id;dif | S | E | Q
 -- =====================================================================
+local FRAGMENTOS_NOME = {
+    [60034] = 'Pedra de Aprimoramento', [60035] = 'Pedra de Aprimoramento Especial',
+    [60036] = 'Pedra do Encanto', [60037] = 'Pedra Ancestral', [60038] = 'Pedra do Destino',
+    [60039] = 'Pedra da Purificacao', [60040] = 'Pedra do Destino Especial', [60041] = 'Pedra da Transmutacao',
+    [60042] = 'Pedra da Purificacao Especial', [60043] = 'Pedra Mitica',
+}
 local OPCODE = 97
 local janela, hudW, eventoHud = nil, nil, nil
 local estado = { geral = {}, difs = {}, dungeons = {}, sel = 1, dif = 1, hud = nil }
@@ -249,11 +255,15 @@ local function montarDetalhe(det)
     local comum = meio:getChildById('comum')
     comum:destroyChildren()
     for i, c in ipairs(det.comum or {}) do
-        if i > 10 then break end
+        if i > 24 then break end
         local w = g_ui.createWidget('DgSlotLoot', comum)
         local it = w
         it:setItemId(c.id)
         it:setItemCount(c.qtd)
+        local frag = FRAGMENTOS_NOME[c.id]
+        if frag then
+            it:setTooltip(c.qtd .. ' fragmentos da ' .. frag .. ' (garantido)\n100 fragmentos = 1 pedra')
+        end
     end
     for g, caixa in pairs({ [0] = 'rankSolo', [1] = 'rankGrupo' }) do
         local painel = janela:getChildById(caixa)

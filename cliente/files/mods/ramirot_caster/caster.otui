@@ -661,6 +661,13 @@ CasterJanela < MainWindow
       margin-top: 8
       !text: tr('Usar tambem em PZ')
 
+    RbIcone
+      id: familiarIcone
+      anchors.top: hasteIcone.top
+      anchors.right: parent.right
+      margin-right: 8
+      @onClick: modules.ramirot_caster.invocarFamiliar()
+
     HorizontalSeparator
       id: sep3
       anchors.top: hasteIcone.bottom

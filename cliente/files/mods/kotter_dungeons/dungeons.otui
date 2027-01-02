@@ -173,7 +173,7 @@ DgSlot < UIWidget
     virtual: true
 
 DgSlotLoot < UIItem
-  size: 34 34
+  size: 29 29
   padding: 1
   image-source: /kotter_dungeons/img/slot
   virtual: true
@@ -500,7 +500,7 @@ DungeonsJanela < UIWindow
       anchors.top: parent.top
       anchors.left: parent.left
       anchors.right: parent.right
-      margin-top: 96
+      margin-top: 88
       height: 24
       text: Loot unico possivel
 
@@ -508,13 +508,13 @@ DungeonsJanela < UIWindow
       id: raros
       anchors.top: parent.top
       anchors.left: parent.left
-      margin-top: 127
+      margin-top: 116
       margin-left: 7
-      size: 344 80
+      size: 344 76
       layout:
         type: grid
         cell-size: 37 37
-        cell-spacing: 6
+        cell-spacing: 2
         num-columns: 8
         flow: true
 
@@ -523,7 +523,7 @@ DungeonsJanela < UIWindow
       anchors.top: parent.top
       anchors.left: parent.left
       anchors.right: parent.right
-      margin-top: 212
+      margin-top: 194
       height: 24
       text: Loot garantido (sobe com a dificuldade)
 
@@ -531,14 +531,14 @@ DungeonsJanela < UIWindow
       id: comum
       anchors.top: parent.top
       anchors.left: parent.left
-      margin-top: 244
+      margin-top: 221
       margin-left: 3
-      size: 350 36
+      size: 350 60
       layout:
         type: grid
-        cell-size: 34 34
-        cell-spacing: 1
-        num-columns: 10
+        cell-size: 29 29
+        cell-spacing: 0
+        num-columns: 12
         flow: true
 
   DgPainelRank

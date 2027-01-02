@@ -63,11 +63,53 @@ local function atualizarTela()
     end
 end
 
+-- cada boost numa linha propria da janela Skills
+local fimLoja, fimPerg = 0, 0
+local LINHAS = { kbXp = 'xp', kbLoot = 'loot', kbRespawn = 'respawn', kbRaid = 'raid' }
+
+local function linha(janela, id, seg)
+    local w = janela:recursiveGetChildById(id)
+    local v = w and w:getChildById('value')
+    if not v then
+        return
+    end
+    seg = math.max(0, math.floor(seg or 0))
+    v:setText(hhmm(seg))
+    v:setColor(seg > 0 and '#00cc00' or '#ff4a4a')
+end
+
+local function atualizarLinhas()
+    local sk = modules.game_skills
+    local janela = sk and sk.skillsWindow
+    if not janela or not janela.recursiveGetChildById then
+        return
+    end
+    local agora = g_clock.seconds()
+    local loja = fimLoja - agora
+    if loja <= 0 and original and g_game.isOnline() then
+        local lp = g_game.getLocalPlayer()
+        loja = lp and original(lp) or 0
+    end
+    linha(janela, 'kbLoja', loja)
+    linha(janela, 'kbPergaminho', fimPerg - agora)
+    local ativos = {}
+    local kb = modules.kotter_boosts
+    if kb and kb.boostsAtivos then
+        local ok, r = pcall(kb.boostsAtivos)
+        if ok and r then ativos = r end
+    end
+    for id, chave in pairs(LINHAS) do
+        linha(janela, id, ativos[chave] or 0)
+    end
+end
+
 local function aoReceber(protocol, opcode, buffer)
     local s, pg = tostring(buffer or ''):match('^B;(%d+);?(%d*)')
     if s then
         segundos = tonumber(s) or 0
         pergaminho = tonumber(pg) or 0
+        fimLoja = g_clock.seconds() + segundos
+        fimPerg = g_clock.seconds() + pergaminho
         atualizarTela()
     end
 end
@@ -75,6 +117,7 @@ end
 local function limpar()
     segundos = 0
     pergaminho = 0
+    fimLoja, fimPerg = 0, 0
 end
 
 function init()
@@ -88,7 +131,10 @@ function init()
     end
     connect(g_game, { onGameEnd = limpar })
     -- o client remonta o tooltip sozinho de vez em quando: corrige de novo
-    vigia = cycleEvent(function() pcall(atualizarTela) end, 1000)
+    vigia = cycleEvent(function()
+        pcall(atualizarTela)
+        pcall(atualizarLinhas)
+    end, 1000)
 end
 
 function terminate()

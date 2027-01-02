@@ -73,6 +73,7 @@ function controllerCyclopedia:onGameStart()
         bosstiary = buttonSelection:recursiveGetChildById('bosstiary')
         bossSlot = buttonSelection:recursiveGetChildById('bossSlot')
         magicalArchives = buttonSelection:recursiveGetChildById('magicalArchives')
+        local familiarBtn = buttonSelection:recursiveGetChildById('familiar')
 
         windowTypes = {
             items = { obj = items, func = showItems },
@@ -84,6 +85,7 @@ function controllerCyclopedia:onGameStart()
             bosstiary = { obj = bosstiary, func = showBosstiary },
             bossSlot = { obj = bossSlot, func = showBossSlot },
             magicalArchives = { obj = magicalArchives, func = showMagicalArchives },
+            familiar = { obj = familiarBtn, func = showFamiliar },
         }
 
         g_ui.importStyle("cyclopedia_widgets")
@@ -446,7 +448,7 @@ function SelectWindow(type, isBackButtonPress)
         end
     end
     if CyclopediaButton then
-        CyclopediaButton:setOn(type == "items" or type == "charms" or type == "map" or type == "houses" or type == "character" or type == "magicalArchives")
+        CyclopediaButton:setOn(type == "items" or type == "charms" or type == "map" or type == "houses" or type == "character" or type == "magicalArchives" or type == "familiar")
     end
     if ButtonBossSlot then
         ButtonBossSlot:setOn(type == "bossSlot")

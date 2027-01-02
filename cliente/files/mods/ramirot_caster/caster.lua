@@ -220,10 +220,28 @@ local function distancia(a, b)
     return math.max(math.abs(a.x - b.x), math.abs(a.y - b.y))
 end
 
-local function monstrosPerto(centro, raio)
+-- invocacao (a sua ou de outro jogador, inclusive o familiar): nao conta como monstro
+local function ehInvocacao(c)
+    if c.getType then
+        local t = c:getType()
+        if (CreatureTypeSummonOwn and t == CreatureTypeSummonOwn) or (CreatureTypeSummonOther and t == CreatureTypeSummonOther) then
+            return true
+        end
+    end
+    local nome = (c.getName and c:getName() or ''):lower()
+    return nome:find(' familiar$') ~= nil
+end
+
+local function ehTreinador(c)
+    local nome = (c.getName and c:getName() or ''):lower()
+    return nome:find('train') ~= nil or nome:find('dummy') ~= nil or nome:find('treina') ~= nil
+end
+
+local function monstrosPerto(centro, raio, semTreinador)
     local n = 0
     for _, c in ipairs(espectadores(centro, false) or {}) do
-        if not c:isPlayer() and not c:isNpc() and not c:isDead() and c:getHealthPercent() > 0 then
+        if not c:isPlayer() and not c:isNpc() and not c:isDead() and c:getHealthPercent() > 0 and not ehInvocacao(c)
+            and not (semTreinador and ehTreinador(c)) then
             local pos = c:getPosition()
             if pos.z == centro.z and math.abs(pos.x - centro.x) <= raio and math.abs(pos.y - centro.y) <= raio then
                 n = n + 1
@@ -274,6 +292,24 @@ local function magiaPorPalavras(palavras)
             return s
         end
     end
+end
+
+-- magia do familiar da vocacao do personagem
+local FAMILIARES = { 'Knight familiar', 'Paladin familiar', 'Sorcerer familiar', 'Druid familiar', 'Summon Monk Familiar' }
+function magiaFamiliar()
+    local lista = SpellInfo and SpellInfo['Default'] or {}
+    local player = g_game.getLocalPlayer()
+    if not player or not translateVocation then
+        return nil
+    end
+    local voc = translateVocation(player:getVocation())
+    for _, nome in ipairs(FAMILIARES) do
+        local s = lista[nome]
+        if s and table.contains(s.vocations or {}, voc) then
+            return s
+        end
+    end
+    return nil
 end
 
 local function pintarIcone(widget, magia, itemId)
@@ -947,6 +983,12 @@ function atualizarJanela()
 
     marca('janela: local haste = magiaPorPalavras(utani hur)')
     local haste = magiaPorPalavras('utani hur')
+    local fam = magiaFamiliar()
+    if W('familiarIcone') then
+        pintarIcone(W('familiarIcone'), fam)
+        W('familiarIcone'):setTooltip(fam and ('Invocar familiar (' .. fam.words .. ')\nClique para invocar agora.')
+            or 'Invocar familiar (liberado no level 200)')
+    end
     marca('janela: pintarIcone(W(hasteIcone), haste)')
     pintarIcone(W('hasteIcone'), haste)
     marca('janela: W(hasteIcone):setTooltip(Haste automatico (utani hur / utani')
@@ -1384,6 +1426,27 @@ local function lancar(s, esperaGrupo)
     return true
 end
 
+-- botao do familiar na aba de opcoes
+function invocarFamiliar()
+    local player = g_game.getLocalPlayer()
+    local s = magiaFamiliar()
+    if not player or not s then
+        aviso('Seu personagem nao tem familiar.', '#ff7070')
+        return
+    end
+    if player:getLevel() < (s.level or 200) then
+        aviso('O familiar e liberado no level ' .. (s.level or 200) .. '.', '#ff7070')
+        return
+    end
+    if player:getMana() < (s.mana or 0) then
+        aviso('Mana insuficiente para invocar o familiar (' .. (s.mana or 0) .. ').', '#ff7070')
+        return
+    end
+    if falar(s.words) then
+        aviso('Invocando o familiar...', '#5cd65c')
+    end
+end
+
 local function naPZ(player)
     return player:hasState(PlayerStates.Pz)
 end
@@ -1472,6 +1535,10 @@ local function atacavel(c, player)
         return false
     end
     if c.getType and CreatureTypeSummonOwn and c:getType() == CreatureTypeSummonOwn then
+        return false
+    end
+    -- o proprio familiar nunca vira alvo
+    if (c:getName() or ''):lower():find(' familiar$') and c.getType and c:getType() ~= CreatureTypeSummonOther then
         return false
     end
     return true
@@ -1893,7 +1960,8 @@ local function extras(player, p)
     if t.ativo and espera.treino <= agora() then
         local s = dadosMagia(t.magia)
         local manaPct = player:getMana() * 100 / math.max(1, player:getMaxMana())
-        if s and manaPct >= (t.valor or 100) and player:getMana() >= (s.mana or 0) and monstrosPerto(player:getPosition(), 7) == 0 and not magiaEmEspera(s) then
+        -- monstro de treino (trainer/dummy) e invocacoes nao impedem o treino de mana
+        if s and manaPct >= (t.valor or 100) and player:getMana() >= (s.mana or 0) and monstrosPerto(player:getPosition(), 7, true) == 0 and not magiaEmEspera(s) then
             lancar(s, 1000)
         end
         espera.treino = agora() + 1200

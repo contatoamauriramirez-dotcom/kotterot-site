@@ -174,6 +174,15 @@ local function montarJanela(msg)
     end
 end
 
+-- usado pela janela Skills (linhas de cada boost)
+function boostsAtivos()
+    local r = {}
+    for _, o in ipairs(estado.ofertas) do
+        r[o.chave] = restante(o)
+    end
+    return r
+end
+
 function abrirJanela()
     if janela then
         janela:raise()
